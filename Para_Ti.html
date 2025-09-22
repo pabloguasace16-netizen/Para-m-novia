@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas para ti</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-content">
+        <div id="flowers-page" class="page-section">
+            <div class="container">
+                <h1 class="header">MI AMOR ❤️</h1>
+                <p class="message">Unas flores amarillas para ti...💛</p>
+                <button class="button" onclick="showFlowers()">Toca aquí</button>
+
+                <div id="flowers-container" class="flowers-section">
+                    <h2>¡Aquí están tus flores amarillas!</h2>
+                    <p>Mi niña</p>
+                    <img src="flores.jpg" alt="Ramo de flores amarillas">
+                </div>
+                
+                <button id="surprise-button" class="button faded" onclick="showCarousel()">Toca esta sorpresa</button>
+            </div>
+        </div>
+
+        <div id="carousel-page" class="page-section hidden">
+            <div class="message-card">
+                <p>
+                    primer pensamiento al despertar y<br>
+                    mi último antes de dormir. Gracias<br>
+                    por llenar mis días de luz, por tu<br>
+                    paciencia infinita, tu cariño<br>
+                    incondicional y por cada una de las<br>
+                    risas que me sacas. Eres mi refugio y<br>
+                    mi aventura. Te amo más de lo que<br>
+                    las palabras pueden expresar.
+                </p>
+                <span class="date">21/04/25</span>
+            </div>
+            <div class="carousel-container">
+                <div id="carousel" class="carousel">
+                    <div class="carousel-item"><img src="ella.jpg" alt="Foto 1"></div>
+                    <div class="carousel-item"><img src="foto.jpg" alt="Foto 2"></div>
+            </div>
+        </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

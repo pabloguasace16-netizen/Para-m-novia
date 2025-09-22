@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #ff69b4;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+    background: #000;
+    color: #fff;
+}
+
+.star-bg {
+    position: absolute;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 5s infinite ease-in-out alternate;
+    z-index: 0;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 0;
+    width: 100%;
+    max-width: 500px;
+    z-index: 1;
+}
+
+/* Clases para manejar la visibilidad de las secciones */
+.page-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.page-section.hidden {
+    opacity: 0;
+    pointer-events: none; /* Desactiva clics y eventos */
+    height: 0; /* Asegura que no ocupe espacio */
+    overflow: hidden;
+}
+
+/* Estilos para el contenedor de flores */
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 40px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    animation: slideIn 1s ease-out;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    font-size: 1.2rem;
+    color: #ff1493;
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-family: 'Indie Flower', cursive;
+}
+
+.flowers-section {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.flowers-section.show {
+    display: flex;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.flowers-section h2 {
+    font-size: 2rem;
+    color: #e6b800;
+    margin-top: 0;
+    font-family: 'Indie Flower', cursive;
+}
+
+.flowers-section img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+
+.button {
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Indie Flower', cursive;
+    margin-top: 20px;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    background-color: #ffdb4d;
+}
+
+.faded {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.faded.show {
+    opacity: 1;
+}
+
+/* Estilos para la nueva sección del carrusel */
+.message-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 90%;
+    position: relative;
+}
+
+.message-card p {
+    margin-bottom: 15px;
+}
+
+.message-card .date {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 15px;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+    position: relative;
+}
+
+.carousel {
+    position: absolute;
+    width: 250px;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease-out;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 250px;
+    height: 300px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+}
